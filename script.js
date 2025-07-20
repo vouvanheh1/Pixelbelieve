@@ -191,45 +191,42 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     
-    const storyMap = new PixelMap('storyPixelMap', {
-        width: 25,
-        height: 25,
-        pixelSize: 16,
-        animationDelay: 200
+    const story1Map = new PixelMap('story1PixelMap', {
+        width: 20,
+        height: 20,
+        pixelSize: 20,
+        animationDelay: 150
     });
     
-    const campaign1 = new PixelMap('campaign1', {
-        width: 15,
-        height: 15,
-        pixelSize: 13,
-        animationDelay: 100
+    const story2Map = new PixelMap('story2PixelMap', {
+        width: 20,
+        height: 20,
+        pixelSize: 20,
+        animationDelay: 150
     });
     
-    const campaign2 = new PixelMap('campaign2', {
-        width: 15,
-        height: 15,
-        pixelSize: 13,
-        animationDelay: 100
+    const story3Map = new PixelMap('story3PixelMap', {
+        width: 20,
+        height: 20,
+        pixelSize: 20,
+        animationDelay: 150
     });
     
-    const campaign3 = new PixelMap('campaign3', {
-        width: 15,
-        height: 15,
-        pixelSize: 13,
-        animationDelay: 100
-    });
+
     
     // Create patterns for different sections
     setTimeout(() => {
         heroMap.createPattern('hero');
         heroMap.animateRandomPixels(5, 3000);
         
-        storyMap.createPattern('story');
-        storyMap.animateRandomPixels(3, 4000);
+        story1Map.createPattern('story');
+        story1Map.animateRandomPixels(3, 4000);
         
-        campaign1.createPattern('campaign');
-        campaign2.createPattern('campaign');
-        campaign3.createPattern('campaign');
+        story2Map.createPattern('story');
+        story2Map.animateRandomPixels(3, 4000);
+        
+        story3Map.createPattern('story');
+        story3Map.animateRandomPixels(3, 4000);
     }, 1000);
     
     // Initialize scroll animations
