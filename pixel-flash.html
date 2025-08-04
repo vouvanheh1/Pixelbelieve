@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pixel Flash Effect</title>
+    <style>
+        .container {
+            width: 300px;
+            height: 400px;
+            position: relative;
+            border: 2px solid #333;
+            overflow: hidden;
+        }
+        .image-bw {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            z-index: 2;
+        }
+        .image-color {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        .pixel {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255,255,255,0.05);
+            border: none;
+            z-index: 3;
+            opacity: 0.3;
+            transition: all 0.3s ease;
+        }
+        
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+        
+        .grid-line {
+            position: absolute;
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .grid-line.vertical {
+            width: 1px;
+            height: 100%;
+        }
+        
+        .grid-line.horizontal {
+            width: 100%;
+            height: 1px;
+        }
+        .pixel.flashing {
+            opacity: 1;
+            background: rgba(255,255,255,0.4);
+            box-shadow: 0 0 15px rgba(255,255,255,0.9);
+            animation: pixelFlash 4s ease-in-out;
+        }
+        
+        @keyframes pixelFlash {
+            0% {
+                opacity: 0.6;
+                box-shadow: 0 0 4px rgba(255,255,255,0.3);
+            }
+            15% {
+                opacity: 1;
+                box-shadow: 0 0 15px rgba(255,255,255,0.9);
+            }
+            85% {
+                opacity: 1;
+                box-shadow: 0 0 15px rgba(255,255,255,0.9);
+            }
+            100% {
+                opacity: 0.6;
+                box-shadow: 0 0 4px rgba(255,255,255,0.3);
+            }
+        }
+        
+        .pixel-area {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            z-index: 4;
+            pointer-events: none;
+        }
+        
+        .pixel-area.flashing {
+            filter: grayscale(0%) contrast(100%) brightness(1.1);
+            animation: areaFlash 4s ease-in-out;
+        }
+        
+        @keyframes areaFlash {
+            0% {
+                filter: grayscale(100%) contrast(100%) brightness(0.8);
+            }
+            15% {
+                filter: grayscale(0%) contrast(100%) brightness(1.1);
+            }
+            85% {
+                filter: grayscale(0%) contrast(100%) brightness(1.1);
+            }
+            100% {
+                filter: grayscale(100%) contrast(100%) brightness(0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <img src="images/mona-lisa.jpeg" alt="Mona Lisa Color" class="image-color">
+        <img src="images/mona-lisa.jpeg" alt="Mona Lisa BW" class="image-bw">
+        <div id="pixelOverlay"></div>
+        <div id="pixelAreas"></div>
+        <div class="grid-lines" id="gridLines"></div>
+    </div>
+
+    <script>
+        function createPixelFlash() {
+            const overlay = document.getElementById('pixelOverlay');
+            const areas = document.getElementById('pixelAreas');
+            const gridLines = document.getElementById('gridLines');
+            
+            const cols = 20;
+            const rows = 27;
+            const pixelSize = 15;
+            
+            const pixels = [];
+            const pixelAreas = [];
+            
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    // Create visual pixel
+                    const pixel = document.createElement('div');
+                    pixel.className = 'pixel';
+                    pixel.style.left = (col * pixelSize) + 'px';
+                    pixel.style.top = (row * pixelSize) + 'px';
+                    overlay.appendChild(pixel);
+                    pixels.push(pixel);
+                    
+                    // Create color area (copy of image for this pixel)
+                    const area = document.createElement('div');
+                    area.className = 'pixel-area';
+                    area.style.left = (col * pixelSize) + 'px';
+                    area.style.top = (row * pixelSize) + 'px';
+                    area.style.width = pixelSize + 'px';
+                    area.style.height = pixelSize + 'px';
+                    area.style.backgroundImage = 'url(images/mona-lisa.jpeg)';
+                    area.style.backgroundSize = '300px 400px';
+                    area.style.backgroundPosition = `-${col * pixelSize}px -${row * pixelSize}px`;
+                    area.style.filter = 'grayscale(100%) contrast(100%) brightness(0.8)';
+                    areas.appendChild(area);
+                    pixelAreas.push(area);
+                }
+            }
+            
+            // Create grid lines
+            for (let i = 0; i <= cols; i++) {
+                const verticalLine = document.createElement('div');
+                verticalLine.className = 'grid-line vertical';
+                verticalLine.style.left = (i * pixelSize) + 'px';
+                gridLines.appendChild(verticalLine);
+            }
+            
+            for (let i = 0; i <= rows; i++) {
+                const horizontalLine = document.createElement('div');
+                horizontalLine.className = 'grid-line horizontal';
+                horizontalLine.style.top = (i * pixelSize) + 'px';
+                gridLines.appendChild(horizontalLine);
+            }
+            
+            // Flash pixels randomly
+            function flashRandomPixel() {
+                const randomIndex = Math.floor(Math.random() * pixels.length);
+                const pixel = pixels[randomIndex];
+                const area = pixelAreas[randomIndex];
+                
+                if (!pixel.classList.contains('flashing')) {
+                    // Start flash
+                    pixel.classList.add('flashing');
+                    area.classList.add('flashing');
+                    
+                    // Remove flash after animation
+                    setTimeout(() => {
+                        pixel.classList.remove('flashing');
+                        area.classList.remove('flashing');
+                    }, 4000);
+                    
+                    console.log('Flashing pixel at index', randomIndex);
+                }
+            }
+            
+            // Start multiple flashes
+            setInterval(flashRandomPixel, 300); // New flash every 300ms
+            setInterval(flashRandomPixel, 500); // Another flash every 500ms
+            setInterval(flashRandomPixel, 700); // Another flash every 700ms
+            setInterval(flashRandomPixel, 900); // Another flash every 900ms
+            setInterval(flashRandomPixel, 1100); // Another flash every 1100ms
+        }
+        
+        window.onload = createPixelFlash;
+    </script>
+</body>
+</html> 

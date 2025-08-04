@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Pixel Test</title>
+    <style>
+        .container {
+            width: 400px;
+            height: 500px;
+            position: relative;
+            border: 2px solid #333;
+            overflow: hidden;
+        }
+        .image-bw {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            z-index: 2;
+            mask: var(--pixel-mask, none);
+            -webkit-mask: var(--pixel-mask, none);
+        }
+        .image-color {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        .pixel {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            z-index: 3;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .pixel.active {
+            opacity: 0.9;
+            background: rgba(255,255,255,0.3);
+            box-shadow: 0 0 8px rgba(255,255,255,0.6);
+            mix-blend-mode: screen;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <img src="images/mona-lisa.jpeg" alt="Mona Lisa Color" class="image-color">
+        <img src="images/mona-lisa.jpeg" alt="Mona Lisa BW" class="image-bw">
+        <div id="pixelOverlay"></div>
+    </div>
+
+    <script>
+        function createSimplePixels() {
+            const overlay = document.getElementById('pixelOverlay');
+            
+            const cols = 20;
+            const rows = 25;
+            const pixelSize = 20;
+            
+            const pixels = [];
+            
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const pixel = document.createElement('div');
+                    pixel.className = 'pixel';
+                    pixel.style.left = (col * pixelSize) + 'px';
+                    pixel.style.top = (row * pixelSize) + 'px';
+                    overlay.appendChild(pixel);
+                    pixels.push(pixel);
+                }
+            }
+            
+            // Simple activation with mask
+            let count = 0;
+            const bwImage = document.querySelector('.image-bw');
+            const activePixels = [];
+            
+            const interval = setInterval(() => {
+                if (count >= 100) {
+                    clearInterval(interval);
+                    return;
+                }
+                
+                const randomPixel = pixels[Math.floor(Math.random() * pixels.length)];
+                if (!randomPixel.classList.contains('active')) {
+                    randomPixel.classList.add('active');
+                    
+                    // Add to active pixels list
+                    const rect = randomPixel.getBoundingClientRect();
+                    const containerRect = container.getBoundingClientRect();
+                    const x = (rect.left - containerRect.left) / containerRect.width * 100;
+                    const y = (rect.top - containerRect.top) / containerRect.height * 100;
+                    const size = (rect.width / containerRect.width) * 100;
+                    
+                    activePixels.push(`${x}% ${y}% ${size}% ${size}%`);
+                    
+                    // Update mask
+                    const maskValue = `radial-gradient(circle at ${x + size/2}% ${y + size/2}%, transparent ${size/4}%, black ${size/4}%)`;
+                    bwImage.style.setProperty('--pixel-mask', maskValue);
+                    
+                    count++;
+                    console.log('Activated pixel', count, 'at', x, y);
+                }
+            }, 300);
+        }
+        
+        window.onload = createSimplePixels;
+    </script>
+</body>
+</html> 

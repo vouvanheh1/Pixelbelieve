@@ -8,9 +8,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-final-v2.css">
 </head>
 <body>
+    <!-- Background Image -->
+    <div class="background-image"></div>
+    
     <!-- Header -->
     <header class="header">
         <div class="container">
@@ -21,9 +24,9 @@
                 <nav class="nav">
                     <a href="#how-it-works">How it works</a>
                     <a href="#examples">Examples</a>
-                    <a href="#support">Support</a>
+                    <a href="#examples">Support</a>
                 </nav>
-                <a href="#support" class="header-cta">Support Launch</a>
+                <a href="#examples" class="header-cta">Support Launch</a>
             </div>
         </div>
     </header>
@@ -33,51 +36,257 @@
         <div class="container">
             <div class="hero-content">
                 <h1 class="hero-title">Launch your idea in pixels. From anywhere.</h1>
-                <p class="hero-subtitle">No KYC. No banks. No crypto skills. Just upload your idea and let the world support it — one pixel at a time.</p>
+                <p class="hero-subtitle">No KYC. No banks. No crypto skills. Just upload your idea and let the world support it — one pixel at a time.<br>PixelStarter is not live yet.<br>This is a fundraiser to build it.</p>
                 <div class="hero-cta">
-                    <a href="#support" class="cta-button primary">Support the Launch — Help us raise $20,000</a>
+                    <a href="#examples" class="cta-button primary">Support the Launch — Help us raise $20,000</a>
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="pixel-map" id="heroPixelMap"></div>
+                <div class="mona-lisa-container" id="monaLisaContainer">
+                    <img src="images/mona-lisa.jpeg" alt="Mona Lisa" class="mona-lisa-image bw" id="monaLisaImage">
+                    <div class="pixel-overlay" id="pixelOverlay"></div>
+                    <div class="grid-lines" id="gridLines"></div>
+                </div>
+                <div class="funding-counter">
+                    <div class="counter-label">Funds Raised:</div>
+                    <div class="counter-amount" id="fundingAmount">$0</div>
+                </div>
             </div>
         </div>
+        </div>
     </section>
-
-
 
     <!-- How It Works -->
     <section class="how-it-works" id="how-it-works">
         <div class="container">
             <h2>How It Works</h2>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h3>Upload an image</h3>
-                    <p>Your symbol, sketch, idea, anything</p>
+            <p class="section-intro">Whether you're starting an idea — or backing one — everything happens through pixels.<br>No crypto skills. No bureaucracy. Just action.</p>
+            
+            <div class="split-flow">
+                <!-- Creator Path -->
+                <div class="flow-path creator-path">
+                    <div class="path-header">
+                        <h3>Creator Path</h3>
+                        <div class="path-indicator">←</div>
+                    </div>
+                    
+                    <div class="flow-steps">
+                        <div class="flow-step" data-step="1">
+                            <div class="step-visual">
+                                <div class="step-icon pixel-icon upload-icon"></div>
+                                <div class="step-animation">
+                                    <div class="upload-animation">
+                                        <div class="image-placeholder"></div>
+                                        <div class="pixel-grid"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Upload your image</h4>
+                                <p>Your symbol, sketch, or concept — anything meaningful</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" data-step="2">
+                            <div class="step-visual">
+                                <div class="step-icon pixel-icon target-icon"></div>
+                                <div class="step-animation">
+                                    <div class="goal-animation">
+                                        <div class="goal-counter">$0</div>
+                                        <div class="goal-progress"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Set your goal</h4>
+                                <p>How much do you need to make it real? Choose any amount</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" data-step="3">
+                            <div class="step-visual">
+                                <div class="step-icon pixel-icon launch-icon"></div>
+                                <div class="step-animation">
+                                    <div class="launch-animation">
+                                        <div class="launch-button">Launch</div>
+                                        <div class="fireworks"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Launch with one click</h4>
+                                <p>No KYC. No wallet. No token. You're live in 3 seconds</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" data-step="4">
+                            <div class="step-visual">
+                                <div class="step-icon pixel-icon share-icon">
+                                    <div class="center"></div>
+                                </div>
+                                <div class="step-animation">
+                                    <div class="share-animation">
+                                        <div class="link-icon">🔗</div>
+                                        <div class="share-ripple"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Share the link</h4>
+                                <p>Tell your story — or let the image speak for itself</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" data-step="5">
+                            <div class="step-visual">
+                                <div class="step-icon pixel-icon sparkle-icon">
+                                    <div class="pixel"></div>
+                                    <div class="pixel"></div>
+                                    <div class="pixel"></div>
+                                    <div class="pixel"></div>
+                                </div>
+                                <div class="step-animation">
+                                    <div class="impact-animation">
+                                        <div class="canvas-preview">
+                                            <div class="pixel-preview"></div>
+                                            <div class="pixel-preview"></div>
+                                            <div class="pixel-preview"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Watch the map come to life</h4>
+                                <p>Each pixel lights up as people support your vision</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h3>Choose your fundraising goal</h3>
-                    <p>Set how much you need to make it real</p>
+
+                <!-- Pixel Bridge -->
+                <div class="pixel-bridge">
+                    <div class="bridge-pulse"></div>
+                    <div class="bridge-pixels">
+                        <div class="bridge-pixel" data-step="1"></div>
+                        <div class="bridge-pixel" data-step="2"></div>
+                        <div class="bridge-pixel" data-step="3"></div>
+                        <div class="bridge-pixel" data-step="4"></div>
+                        <div class="bridge-pixel" data-step="5"></div>
+                    </div>
                 </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h3>Launch your pixel map instantly</h3>
-                    <p>Turn your image into a canvas of support</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <h3>Share the link</h3>
-                    <p>Let the world discover your idea</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">5</div>
-                    <h3>People buy pixels and you receive funds</h3>
-                    <p>Watch your idea come to life, pixel by pixel</p>
+
+                <!-- Supporter Path -->
+                <div class="flow-path supporter-path">
+                    <div class="path-header">
+                        <h3>Supporter Path</h3>
+                        <div class="path-indicator">→</div>
+                    </div>
+                    
+                    <div class="flow-steps">
+                        <div class="flow-step" data-step="1">
+                            <div class="step-visual">
+                                <div class="step-icon pixel-icon search-icon"></div>
+                                <div class="step-animation">
+                                    <div class="discover-animation">
+                                        <div class="cursor"></div>
+                                        <div class="canvas-scroll"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Discover a campaign</h4>
+                                <p>Scroll the canvas or follow a link</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" data-step="2">
+                            <div class="step-visual">
+                                <div class="step-icon pixel-icon cursor-icon">
+                                    <div class="pixel"></div>
+                                    <div class="pixel"></div>
+                                    <div class="pixel"></div>
+                                </div>
+                                <div class="step-animation">
+                                    <div class="choose-animation">
+                                        <div class="selection-area">
+                                            <div class="selected-pixel"></div>
+                                            <div class="selected-pixel"></div>
+                                            <div class="selected-pixel"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Choose your pixels</h4>
+                                <p>Click the image — your pixels are yours</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" data-step="3">
+                            <div class="step-visual">
+                                <div class="step-icon pixel-icon card-icon">
+                                    <div class="chip"></div>
+                                </div>
+                                <div class="step-animation">
+                                    <div class="pay-animation">
+                                        <div class="payment-card">💳</div>
+                                        <div class="payment-arrow">→</div>
+                                        <div class="payment-pixels">
+                                            <div class="payment-pixel"></div>
+                                            <div class="payment-pixel"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Pay in fiat or crypto</h4>
+                                <p>Support with a card, Apple Pay, or USDC — whatever's easier</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" data-step="4">
+                            <div class="step-visual">
+                                <div class="step-icon pixel-icon nft-icon">
+                                    <div class="nft-block"></div>
+                                </div>
+                                <div class="step-animation">
+                                    <div class="nft-animation">
+                                        <div class="nft-pixel"></div>
+                                        <div class="nft-wallet">👛</div>
+                                        <div class="nft-trail"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Instantly get your NFT</h4>
+                                <p>Each pixel you buy becomes a proof of support</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" data-step="5">
+                            <div class="step-visual">
+                                <div class="step-icon pixel-icon star-icon"></div>
+                                <div class="step-animation">
+                                    <div class="impact-animation">
+                                        <div class="impact-canvas">
+                                            <div class="impact-pixel active"></div>
+                                            <div class="impact-pixel active"></div>
+                                            <div class="impact-pixel active"></div>
+                                        </div>
+                                        <div class="impact-text">Your impact is permanent</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-content">
+                                <h4>See your impact</h4>
+                                <p>Your pixel lights up on the map — visible, permanent, shareable</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <p class="steps-note">⚡ No wallets, no Metamask, no crypto knowledge required.</p>
+
+
         </div>
     </section>
 
@@ -86,114 +295,381 @@
     <!-- Features -->
     <section class="features">
         <div class="container">
-            <h2>Features</h2>
-            <div class="features-grid">
-                <div class="feature">
-                    <h3>Works globally — no geography lock</h3>
-                    <p>Launch from anywhere in the world</p>
+            <!-- Features Header Section -->
+            <div class="features-header">
+                <div class="headline-text reveal" id="headlineReveal">Pixelstarter Features</div>
+            </div>
+            
+            <!-- Orbital Features with Side Info -->
+            <div class="orbital-features-container">
+                <!-- Left Panel for Tooltips -->
+                <div class="feature-info-panels">
+                    <!-- Panel 1: No Wallet -->
+                    <div class="info-panel" data-feature="1">
+                    <div class="panel-header">
+                        <h3>No Wallet? No Problem.</h3>
+                    </div>
+                    <div class="panel-content">
+                        <div class="feature-benefits">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/Fiat accepted.png" alt="Fiat accepted" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>Fiat accepted</strong>
+                                    <span>Visa, Mastercard, American Express</span>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/Apple Pay works.png" alt="Apple Pay works" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>Apple Pay works</strong>
+                                    <span>One-tap payments on mobile</span>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/Instant payments.png" alt="Instant payments" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>Instant payments</strong>
+                                    <span>No waiting, no verification delays</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="feature">
-                    <h3>Funds stored on smart contract, not platform</h3>
-                    <p>You control your money, not us</p>
+                
+                <!-- Panel 2: Global -->
+                <div class="info-panel" data-feature="2">
+                    <div class="panel-header">
+                        <h3>Drop $1 — and watch the map change.</h3>
+                    </div>
+                    <div class="panel-content">
+                        <div class="feature-benefits">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/Every pixel = a spark.png" alt="Every pixel = a spark" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>Every pixel = a spark</strong>
+                                    <span>You don't just donate — you leave a visible trace.</span>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/Color the world.png" alt="Color the world" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>Color the world</strong>
+                                    <span>The moment you contribute, grayscale turns to color — forever.</span>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/Made to be shared.png" alt="Made to be shared" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>Made to be shared</strong>
+                                    <span>Every pixel updates the map in real time. Easy to share. Easy to flex. Social traction comes alive in a map.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="feature">
-                    <h3>Backers don't need wallets</h3>
-                    <p>Credit cards work just fine</p>
+                
+                <!-- Panel 3: Security -->
+                <div class="info-panel" data-feature="3">
+                    <div class="panel-header">
+                        <h3>We Never Touch Your Funds.</h3>
+                    </div>
+                    <div class="panel-content">
+                        <div class="feature-benefits">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/Smart contract security.png" alt="Smart contract security" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>Smart contract security</strong>
+                                    <span>Funds locked until you decide</span>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/You control funds.png" alt="You control funds" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>You control funds</strong>
+                                    <span>No platform can freeze your money</span>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/No middleman.png" alt="No middleman" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>No middleman</strong>
+                                    <span>Direct creator-to-supporter</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="feature">
-                    <h3>You don't need a legal entity or crypto skills</h3>
-                    <p>Just upload and launch</p>
+                
+                <!-- Panel 4: Speed -->
+                <div class="info-panel" data-feature="4">
+                    <div class="panel-header">
+                        <h3>Upload → Live in 3 Seconds.</h3>
+                    </div>
+                    <div class="panel-content">
+                        <div class="feature-benefits">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/Instant Launch.png" alt="3-second launch" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>3-second launch</strong>
+                                    <span>Faster than any other platform</span>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/No paperwork.png" alt="No paperwork" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>No paperwork</strong>
+                                    <span>No ID verification required</span>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/One-click setup.png" alt="One-click setup" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>One-click setup</strong>
+                                    <span>Upload image, set goal, launch</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="feature">
-                    <h3>Instant campaign start — just upload an image</h3>
-                    <p>No waiting, no approval process</p>
+                
+                <!-- Panel 5: Simple -->
+                <div class="info-panel" data-feature="5">
+                    <div class="panel-header">
+                        <h3>Web3? You Won't Notice.</h3>
+                    </div>
+                    <div class="panel-content">
+                        <div class="feature-benefits">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/Familiar interface.png" alt="Familiar interface" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>Familiar interface</strong>
+                                    <span>No wallets, no crypto knowledge needed</span>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/No blockchain jargon.png" alt="No blockchain jargon" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>No blockchain jargon</strong>
+                                    <span>Just pixels, images, and clean UI</span>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <img src="images/Effortless experience.png" alt="Effortless experience" class="benefit-image">
+                                </div>
+                                <div class="benefit-text">
+                                    <strong>Effortless experience</strong>
+                                    <span>Payments, launch, everything — Web2‑simple</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                
+            <!-- Right Panel for Orbital -->
+                <div class="orbital-panel">
+                    <div class="orbital-container">
+                        <div class="orbit-center">
+                            <img src="images/orbital pixel logo.png" alt="PixelStarter Logo" class="orbit-logo">
+                        </div>
+                        
+                        <!-- Feature 1: No Wallet -->
+                        <div class="feature-orbit" data-feature="1">
+                            <div class="feature-capsule">
+                                <div class="capsule-icon">
+                                    <img src="images/No Wallet.png" alt="No Wallet" class="capsule-image">
+                                </div>
+                            </div>
+                            <div class="capsule-label">No Wallet</div>
+                        </div>
+                        
+                        <!-- Feature 2: Borders -->
+                        <div class="feature-orbit" data-feature="2">
+                            <div class="feature-capsule">
+                                <div class="capsule-icon">
+                                    <img src="images/Your Pixel. Your Proof..png" alt="Your Pixel. Your Proof." class="capsule-image">
+                                </div>
+                            </div>
+                            <div class="capsule-label">Your Pixel. Your Proof.</div>
+                        </div>
+                        
+                        <!-- Feature 3: Security -->
+                        <div class="feature-orbit" data-feature="3">
+                            <div class="feature-capsule">
+                                <div class="capsule-icon">
+                                    <img src="images/Your Funds.png" alt="Your Funds" class="capsule-image">
+                                </div>
+                            </div>
+                            <div class="capsule-label">Your Funds</div>
+                        </div>
+                        
+                        <!-- Feature 4: Speed -->
+                        <div class="feature-orbit" data-feature="4">
+                            <div class="feature-capsule">
+                                <div class="capsule-icon">
+                                    <img src="images/Instant Launch.png" alt="Instant Launch" class="capsule-image">
+                                </div>
+                            </div>
+                            <div class="capsule-label">Instant Launch</div>
+                        </div>
+                        
+                        <!-- Feature 5: Simple -->
+                        <div class="feature-orbit" data-feature="5">
+                            <div class="feature-capsule">
+                                <div class="capsule-icon">
+                                    <img src="images/Web2 simplicity.png" alt="Web2 Simplicity" class="capsule-image">
+                                </div>
+                            </div>
+                            <div class="capsule-label">Web2 Simplicity</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Funding Goal -->
-    <section class="funding-goal" id="support">
-        <div class="container">
-            <h2>Why We're Raising $20,000</h2>
-            <p class="section-intro">PixelStarter is almost ready. We're building the last features:</p>
-            <div class="funding-features">
-                <div class="funding-feature">
-                    <h3>Final UI polishing</h3>
-                    <p>Making the experience seamless for creators worldwide</p>
-                </div>
-                <div class="funding-feature">
-                    <h3>Fiat onramp integration</h3>
-                    <p>Credit card payments for supporters who don't use crypto</p>
-                </div>
-                <div class="funding-feature">
-                    <h3>Smart contract audit</h3>
-                    <p>Security verification to protect all funds</p>
-                </div>
-                <div class="funding-feature">
-                    <h3>Launchpad for 100 creators worldwide</h3>
-                    <p>Initial support for creators in underserved regions</p>
-                </div>
-            </div>
-            <p class="section-outro">Your support helps finish the tool that gives access to creators in underserved regions.</p>
-            <div class="funding-cta">
-                <a href="http://belief.com" class="cta-button large primary">Help launch PixelStarter</a>
-            </div>
-        </div>
-    </section>
+
 
     <!-- Real Stories -->
     <section class="real-stories" id="examples">
         <div class="container">
-            <h2>Real Stories</h2>
+            <h2>Stories</h2>
+            <p class="section-intro">These aren't real — yet. But they could be.<br>This is what PixelStarter will enable.</p>
             
-            <div class="story">
-                <div class="story-content">
-                    <h3>📚 Case #1: Dimas, a high school teacher from the Philippines</h3>
-                    <p>Dimas wanted to create an after-school robotics club, but platforms like Kickstarter aren't available in his country. He had no company, no crypto wallet, and no way to raise funds.</p>
-                    <p>On PixelStarter, he uploaded a photo of his classroom, set a $900 goal, and launched.</p>
-                    <p>Within 48 hours, the image was filled with colorful pixels from supporters around the world. Each pixel — a $1 donation. Now his club has its first 5 kits.</p>
+            <div class="stories-grid">
+                <!-- Story 1: Street School in Cairo -->
+                <div class="story-card" data-story="1">
+                    <div class="story-header">
+                        <div class="story-location">Cairo, Egypt</div>
+                    </div>
+                    <div class="story-pixel-preview">
+                        <div class="pixel-image-container">
+                            <img src="images/Cairo, Egypt.png" alt="Street School in Cairo" class="story-image bw">
+                            <div class="pixel-overlay-story" id="story1Pixels"></div>
+                            <div class="grid-lines-story" id="story1Grid"></div>
+                        </div>
+                    </div>
+                    <div class="story-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text">$0 / $9,000</div>
+                    </div>
+                    <div class="story-creator">👩‍🏫 @nora_reads</div>
+                    <div class="story-description">A former librarian turned the steps of her building into a classroom. Teaching local kids to read — no roof, no desks, just books and chalk.</div>
                 </div>
-                <div class="story-visual">
-                    <div class="story-pixel-map" id="story1PixelMap"></div>
-                </div>
-            </div>
 
-            <div class="story">
-                <div class="story-content">
-                    <h3>🎨 Case #2: Amina, illustrator from Morocco</h3>
-                    <p>Amina wanted to print a short-run artbook, but had no PayPal, no Stripe, no idea what crypto even was.</p>
-                    <p>On PixelStarter, she uploaded her cover art and launched the campaign.</p>
-                    <p>Donors used cards or USDC to light up pixels — and within a week she printed 300 copies. Every buyer now owns a pixel on her artwork.</p>
+                <!-- Story 2: Tu's Coffee Comic -->
+                <div class="story-card" data-story="2">
+                    <div class="story-header">
+                        <div class="story-location">Da Nang, Vietnam</div>
+                    </div>
+                    <div class="story-pixel-preview">
+                        <div class="pixel-image-container">
+                            <img src="images/Da Nang, Vietnam.png" alt="Tu's Coffee Comic" class="story-image bw">
+                            <div class="pixel-overlay-story" id="story2Pixels"></div>
+                            <div class="grid-lines-story" id="story2Grid"></div>
+                        </div>
+                    </div>
+                    <div class="story-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text">$0 / $4,500</div>
+                    </div>
+                    <div class="story-creator">👨‍🎨 @tu_espresso</div>
+                    <div class="story-description">Barista by day, artist by night — sketching a comic about magical recipes that fight sadness. Launching a printed edition with 500 copies.</div>
                 </div>
-                <div class="story-visual">
-                    <div class="story-pixel-map" id="story2PixelMap"></div>
-                </div>
-            </div>
 
-            <div class="story">
-                <div class="story-content">
-                    <h3>🎸 Case #3: Samuel, street musician from Brazil</h3>
-                    <p>Samuel didn't have a website. Didn't have a bank account. But he had a song he believed in.</p>
-                    <p>He recorded a raw cover image, uploaded it, set a $500 goal.</p>
-                    <p>With every pixel lighting up, the visual became alive. He hit his goal in three days. He now records in a studio.</p>
-                </div>
-                <div class="story-visual">
-                    <div class="story-pixel-map" id="story3PixelMap"></div>
+                <!-- Story 3: Amina's Sound Tent -->
+                <div class="story-card" data-story="3">
+                    <div class="story-header">
+                        <div class="story-location">Lahore, Pakistan</div>
+                    </div>
+                    <div class="story-pixel-preview">
+                        <div class="pixel-image-container">
+                            <img src="images/Lahore, Pakistan.png" alt="Amina's Sound Tent" class="story-image bw">
+                            <div class="pixel-overlay-story" id="story3Pixels"></div>
+                            <div class="grid-lines-story" id="story3Grid"></div>
+                        </div>
+                    </div>
+                    <div class="story-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text">$0 / $6,000</div>
+                    </div>
+                    <div class="story-creator">🎧 @amina_noise</div>
+                    <div class="story-description">Collects street sounds — laughter, call to prayer, market voices — and turns them into ambient music. Building a mobile sound tent for kids.</div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Who's Behind This -->
+    <section class="whos-behind">
+        <div class="container">
+            <div class="behind-content">
+                <div class="behind-photo">
+                    <img src="images/Vlad.jpg" alt="Vlad" class="behind-photo-img">
+                </div>
+                <div class="behind-info">
+                    <h2>Who's behind this?</h2>
+                    <p>I'm building PixelStarter because I believe everyone should be able to launch their ideas without jumping through hoops. No crypto knowledge required, no banks involved, just pure creativity and community support.</p>
+                    <p>Feel free to reach out, ask questions.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Telegram</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Support the build. 1 pixel = $1.<br>Goal: $20,000 to launch the open beta.</h2>
+            <a href="#" class="cta-button primary">💳 Support Now</a>
+        </div>
+    </section>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <h3>PixelStarter</h3>
-                    <p>PixelStarter is not a company. It's a global launchpad for real ideas. No permission needed. Just belief.</p>
+                    <p>PixelStarter is a global launcрad — built for Web2 users, powered by Web3 under the hood. Just real people backing real ideas — instantly.</p>
                 </div>
                 <div class="footer-links">
                     <a href="#" class="footer-link">Twitter</a>
@@ -205,6 +681,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script-final-v2.js"></script>
 </body>
 </html> 
