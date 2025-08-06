@@ -863,11 +863,10 @@ p {
     left: 0;
     right: 0;
     bottom: 0;
-    background: 
-        radial-gradient(circle at 30% 70%, rgba(130, 46, 46, 0.02) 0%, transparent 50%),
-        radial-gradient(circle at 70% 30%, rgba(196, 155, 102, 0.02) 0%, transparent 50%),
-        radial-gradient(circle at 50% 50%, rgba(46, 78, 50, 0.01) 0%, transparent 50%);
+    background: transparent;
+    pointer-events: none;
     z-index: -1;
+    animation: realStoriesBg 20s ease-in-out infinite;
 }
 
 .how-it-works h2 {
@@ -1011,6 +1010,16 @@ p {
     box-shadow: 0 8px 25px rgba(249, 109, 92, 0.15);
 }
 
+.flow-step:hover .step-icon {
+    border-color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.flow-step:hover .step-image {
+    border-color: var(--accent-color);
+    transform: scale(1.1);
+}
+
 .step-visual {
     display: flex;
     flex-direction: column;
@@ -1020,8 +1029,9 @@ p {
 }
 
 .step-icon {
-    width: 55px;
-    height: 55px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1030,6 +1040,15 @@ p {
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+}
+
+.step-image {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border: 2px solid var(--border-color);
 }
 
 /* Pixel Icons - Modern Minimal Style */
@@ -1355,17 +1374,21 @@ p {
     transform: scale(1.1);
 }
 
+.flow-step:hover .step-image {
+    border-color: var(--accent-color);
+    transform: scale(1.1);
+}
+
 .supporter-path .flow-step:hover .step-icon {
     border-color: var(--accent-tertiary);
 }
 
+.supporter-path .flow-step:hover .step-image {
+    border-color: var(--accent-tertiary);
+}
+
 .step-animation {
-    width: 55px;
-    height: 35px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
+    display: none;
 }
 
 .step-content {
@@ -2661,9 +2684,17 @@ p {
         font-size: 1.5rem;
     }
     
-    .step-animation {
+    .step-image {
         width: 50px;
-        height: 30px;
+        height: 50px;
+        object-fit: contain;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        border: 2px solid var(--border-color);
+    }
+    
+    .step-animation {
+        display: none;
     }
     
     .step-content h4 {
@@ -2786,7 +2817,8 @@ p {
     
     .story-card {
         padding: 1.5rem;
-        margin-bottom: 1rem;
+        border-radius: 8px;
+        background: transparent;
     }
     
     .story-pixel-preview {
@@ -3688,11 +3720,9 @@ p {
     left: 0;
     right: 0;
     bottom: 0;
-    background: 
-        radial-gradient(circle at 30% 30%, rgba(130, 46, 46, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 70% 70%, rgba(196, 155, 102, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 10% 90%, rgba(46, 78, 50, 0.04) 0%, transparent 50%),
-        radial-gradient(circle at 90% 10%, rgba(130, 46, 46, 0.04) 0%, transparent 50%);
+    background: radial-gradient(circle at 30% 70%, rgba(249, 231, 195, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(130, 46, 46, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(139, 69, 19, 0.03) 0%, transparent 70%);
     pointer-events: none;
     z-index: -1;
     animation: realStoriesBg 20s ease-in-out infinite;
@@ -3757,25 +3787,17 @@ p {
 }
 
 .story-card {
-    background: rgba(249, 231, 195, 0.95);
+    background: transparent;
     border-radius: 8px;
     border: none;
-    backdrop-filter: blur(20px);
     padding: 2rem;
     transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     position: relative;
     overflow: hidden;
-    box-shadow: 
-        0 8px 32px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .story-card:hover {
     transform: scale(1.05) translateY(-8px);
-    box-shadow: 
-        0 20px 60px rgba(130, 46, 46, 0.4),
-        0 0 40px rgba(130, 46, 46, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .story-card::before {
@@ -3906,7 +3928,7 @@ p {
 
 .progress-text {
     font-size: 0.9rem;
-    color: #2a2a2a;
+    color: #ffffff;
     font-weight: 600;
     text-align: center;
 }
@@ -3920,7 +3942,7 @@ p {
 
 .story-description {
     font-size: 0.9rem;
-    color: #4a4a4a;
+    color: #ffffff;
     line-height: 1.4;
 }
 
@@ -3938,7 +3960,7 @@ p {
 
 .story-location {
     font-size: 0.8rem;
-    color: #666666;
+    color: #ffffff;
     font-weight: 500;
 }
 
@@ -3998,6 +4020,7 @@ p {
     .story-card {
         padding: 1.5rem;
         border-radius: 8px;
+        background: transparent;
     }
     
     .story-card:hover {
