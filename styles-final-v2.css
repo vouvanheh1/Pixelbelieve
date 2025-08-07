@@ -1,4 +1,4 @@
-/* Reset and Base Styles - Updated for Vercel Cache Busting */
+/* Reset and Base Styles - Updated for Vercel Cache Busting - Mobile Colors Fix */
 * {
     margin: 0;
     padding: 0;
@@ -147,7 +147,7 @@ body::before {
 .behind-info h2 {
     font-size: 32px;
     margin-bottom: 20px;
-    color: #F96D5C;
+    color: var(--accent-color);
 }
 
 .behind-info p {
@@ -164,7 +164,7 @@ body::before {
 }
 
 .social-link {
-    color: #F96D5C;
+    color: var(--accent-color);
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;
@@ -183,7 +183,7 @@ body::before {
 .final-cta h2 {
     font-size: 32px;
     margin-bottom: 20px;
-    color: #F96D5C;
+    color: var(--accent-color);
 }
 
 
@@ -442,7 +442,7 @@ p {
     left: 0;
     width: 100%;
     height: 2px;
-    background: linear-gradient(90deg, #F96D5C, #FF8A7A);
+    background: linear-gradient(90deg, var(--accent-color), #FF8A7A);
     transform: scaleX(0);
     transition: transform 0.3s ease;
 }
@@ -490,7 +490,7 @@ p {
     left: 50%;
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, #F96D5C, #FF8A7A);
+    background: linear-gradient(90deg, var(--accent-color), #FF8A7A);
     transition: all 0.3s ease;
     transform: translateX(-50%);
 }
