@@ -2547,8 +2547,8 @@ p {
         padding: 0.75rem 1rem;
         font-size: 1rem;
         border-radius: 8px;
-        background: rgba(249, 109, 92, 0.1);
-        border: 1px solid rgba(249, 109, 92, 0.3);
+        background: rgba(130, 46, 46, 0.1);
+        border: 1px solid rgba(130, 46, 46, 0.3);
     }
     
     .header-cta {
@@ -2570,7 +2570,7 @@ p {
     .mobile-menu-toggle span {
         width: 100%;
         height: 3px;
-        background: #F96D5C;
+        background: var(--accent-color);
         border-radius: 2px;
         transition: all 0.3s ease;
     }
@@ -2629,9 +2629,9 @@ p {
     .funding-counter {
         margin-top: 1rem;
         padding: 1rem;
-        background: rgba(249, 109, 92, 0.1);
+        background: rgba(130, 46, 46, 0.1);
         border-radius: 12px;
-        border: 1px solid rgba(249, 109, 92, 0.3);
+        border: 1px solid rgba(130, 46, 46, 0.3);
     }
     
     .cta-button {
@@ -2901,8 +2901,8 @@ p {
         font-size: 1rem;
         padding: 0.5rem 1rem;
         border-radius: 8px;
-        background: rgba(249, 109, 92, 0.1);
-        border: 1px solid rgba(249, 109, 92, 0.3);
+        background: rgba(130, 46, 46, 0.1);
+        border: 1px solid rgba(130, 46, 46, 0.3);
     }
     
     /* Final CTA Mobile */
@@ -2952,8 +2952,8 @@ p {
         font-size: 0.9rem;
         padding: 0.5rem 1rem;
         border-radius: 8px;
-        background: rgba(249, 109, 92, 0.1);
-        border: 1px solid rgba(249, 109, 92, 0.3);
+        background: rgba(130, 46, 46, 0.1);
+        border: 1px solid rgba(130, 46, 46, 0.3);
     }
     
 
@@ -6233,17 +6233,17 @@ p {
         color: var(--secondary-color);
         text-decoration: none;
         border-radius: 12px;
-        background: rgba(249, 109, 92, 0.1);
-        border: 1px solid rgba(249, 109, 92, 0.3);
+        background: rgba(130, 46, 46, 0.1);
+        border: 1px solid rgba(130, 46, 46, 0.3);
         transition: all 0.3s ease;
         min-width: 200px;
         text-align: center;
     }
     
     .nav a:hover {
-        background: rgba(249, 109, 92, 0.2);
+        background: rgba(130, 46, 46, 0.2);
         transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(249, 109, 92, 0.3);
+        box-shadow: 0 8px 25px rgba(130, 46, 46, 0.3);
     }
     
     .header-cta {
@@ -6356,9 +6356,9 @@ p {
     .funding-counter {
         margin-top: 1.5rem;
         padding: 1.25rem;
-        background: rgba(249, 109, 92, 0.1);
+        background: rgba(130, 46, 46, 0.1);
         border-radius: 16px;
-        border: 1px solid rgba(249, 109, 92, 0.3);
+        border: 1px solid rgba(130, 46, 46, 0.3);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
     }
@@ -6396,12 +6396,12 @@ p {
         justify-content: center;
         text-decoration: none;
         transition: all 0.3s ease;
-        box-shadow: 0 8px 25px rgba(249, 109, 92, 0.3);
+        box-shadow: 0 8px 25px rgba(130, 46, 46, 0.3);
     }
     
     .cta-button:hover {
         transform: translateY(-2px);
-        box-shadow: 0 12px 35px rgba(249, 109, 92, 0.4);
+        box-shadow: 0 12px 35px rgba(130, 46, 46, 0.4);
     }
     
     /* Mobile How It Works - Improved Layout */
@@ -6778,7 +6778,7 @@ p {
     
     .footer-link:hover {
         color: var(--accent-color);
-        background: rgba(249, 109, 92, 0.1);
+        background: rgba(130, 46, 46, 0.1);
     }
 }
 
