@@ -1,4 +1,4 @@
-/* Reset and Base Styles - Updated for Vercel Cache Busting - Mobile Colors Fix */
+/* Reset and Base Styles - Updated for Vercel Cache Busting - Mobile Colors Fix - Final Update */
 * {
     margin: 0;
     padding: 0;
@@ -429,7 +429,7 @@ p {
 .logo h2 {
     font-family: var(--font-display);
     font-weight: 700;
-    color: #F96D5C;
+    color: var(--accent-color);
     margin: 0;
     position: relative;
     transition: all 0.3s ease;
@@ -582,7 +582,7 @@ p {
 }
 
 .hero-title {
-    color: #F96D5C;
+    color: var(--accent-color);
     margin-bottom: 1.5rem;
     position: relative;
     animation: fadeInUp 0.6s ease-out;
@@ -630,7 +630,7 @@ p {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #F96D5C, #FF8A7A);
+    background: linear-gradient(135deg, var(--accent-color), #FF8A7A);
     transition: left 0.3s ease;
     z-index: -1;
 }
