@@ -402,15 +402,9 @@ p {
         background: transparent;
         z-index: 1000;
         padding: 1rem 0;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: all 0.3s ease;
+        position: relative;
         overflow: hidden;
-    }
-    
-    .header.scrolled {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
 .header::before {
@@ -6228,7 +6222,7 @@ p {
         margin: 0 auto;
     }
     
-    /* Enhanced Mobile Header */
+    /* Mobile Header - Redesigned */
     .header {
         padding: 1rem 0;
         position: fixed;
@@ -6236,16 +6230,17 @@ p {
         left: 0;
         right: 0;
         z-index: 1000;
-        background: rgba(252, 252, 252, 0.95);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-        transition: all 0.3s ease;
+        background: transparent;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .header.scrolled {
-        background: rgba(252, 252, 252, 0.98);
-        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
     
     .header-content {
@@ -6262,70 +6257,69 @@ p {
         margin: 0;
     }
     
-    /* Improved Mobile Menu */
+    /* Mobile Navigation - Redesigned */
     .nav {
         display: none;
-        position: fixed;
-        top: 0;
+        position: absolute;
+        top: 100%;
         left: 0;
         right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.8);
+        background: transparent;
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 2rem;
+        padding: 1rem;
+        gap: 0.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
         z-index: 999;
         opacity: 0;
         visibility: hidden;
-        transition: all 0.3s ease;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
     .nav.active {
         display: flex;
         opacity: 1;
         visibility: visible;
+        transform: translateY(0);
     }
     
     .nav a {
-        padding: 1rem 2rem;
-        font-size: 1.25rem;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
         font-weight: 500;
-        color: var(--secondary-color);
+        color: #FFFFFF;
         text-decoration: none;
-        border-radius: 12px;
+        border-radius: 8px;
         background: rgba(130, 46, 46, 0.1);
         border: 1px solid rgba(130, 46, 46, 0.3);
         transition: all 0.3s ease;
-        min-width: 200px;
-        text-align: center;
+        text-align: left;
     }
     
     .nav a:hover {
         background: rgba(130, 46, 46, 0.2);
         transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(130, 46, 46, 0.3);
     }
     
     .header-cta {
         display: none;
     }
     
-    /* Enhanced Mobile Menu Toggle */
+    /* Mobile Menu Toggle - Redesigned */
     .mobile-menu-toggle {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        width: 32px;
+        width: 30px;
         height: 24px;
-        background: transparent;
+        background: none;
         border: none;
         cursor: pointer;
         padding: 0;
-        z-index: 1001;
         position: relative;
+        z-index: 1000;
     }
     
     .mobile-menu-toggle span {
@@ -6335,7 +6329,6 @@ p {
         border-radius: 2px;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         transform-origin: center;
-        position: relative;
     }
     
     .mobile-menu-toggle.active span:nth-child(1) {
