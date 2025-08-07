@@ -1696,17 +1696,29 @@ function initLogoCursorTracking() {
     console.log('Logo cursor tracking initialized');
 }
 
-// Mobile Menu Functionality
+// Mobile Menu Functionality - Enhanced Version
 function initMobileMenu() {
     const mobileMenuToggle = document.getElementById('mobileMenuToggle');
     const nav = document.querySelector('.nav');
+    const header = document.querySelector('.header');
     
     if (!mobileMenuToggle || !nav) {
         console.log('Mobile menu elements not found');
         return;
     }
     
-    mobileMenuToggle.addEventListener('click', () => {
+    // Header scroll effect
+    function handleHeaderScroll() {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    }
+    
+    // Mobile menu toggle
+    mobileMenuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
         mobileMenuToggle.classList.toggle('active');
         nav.classList.toggle('active');
         
@@ -1737,10 +1749,146 @@ function initMobileMenu() {
         }
     });
     
-    console.log('Mobile menu initialized');
+    // Handle escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('active')) {
+            mobileMenuToggle.classList.remove('active');
+            nav.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // Add scroll listener for header effect
+    window.addEventListener('scroll', handleHeaderScroll);
+    
+    console.log('Enhanced mobile menu initialized');
 }
 
-// Initialize mobile menu when DOM is loaded
+// Mobile Modal Management
+function initMobileModals() {
+    const featureCapsules = document.querySelectorAll('.feature-capsule');
+    const infoPanels = document.querySelectorAll('.info-panel');
+    
+    featureCapsules.forEach((capsule, index) => {
+        capsule.addEventListener('click', (e) => {
+            e.preventDefault();
+            const panel = document.querySelector(`.info-panel[data-panel="${index + 1}"]`);
+            if (panel) {
+                showMobileModal(panel);
+            }
+        });
+    });
+    
+    // Close modal functionality
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('mobile-close-btn') || 
+            e.target.classList.contains('mobile-modal-overlay')) {
+            closeAllMobileModals();
+        }
+    });
+    
+    // Handle escape key for modals
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeAllMobileModals();
+        }
+    });
+}
+
+function showMobileModal(panel) {
+    // Create overlay if it doesn't exist
+    let overlay = document.querySelector('.mobile-modal-overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'mobile-modal-overlay';
+        document.body.appendChild(overlay);
+    }
+    
+    // Show overlay
+    overlay.classList.add('active');
+    
+    // Show panel
+    panel.classList.add('active');
+    
+    // Prevent body scroll
+    document.body.style.overflow = 'hidden';
+    
+    // Add close button if not present
+    if (!panel.querySelector('.mobile-close-btn')) {
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'mobile-close-btn';
+        closeBtn.innerHTML = '<span></span><span></span>';
+        panel.appendChild(closeBtn);
+        
+        closeBtn.addEventListener('click', () => {
+            closeAllMobileModals();
+        });
+    }
+}
+
+function closeAllMobileModals() {
+    const overlays = document.querySelectorAll('.mobile-modal-overlay');
+    const panels = document.querySelectorAll('.info-panel');
+    
+    overlays.forEach(overlay => overlay.classList.remove('active'));
+    panels.forEach(panel => panel.classList.remove('active'));
+    
+    // Restore body scroll
+    document.body.style.overflow = '';
+}
+
+// Enhanced touch interactions for mobile
+function initMobileTouchInteractions() {
+    // Add touch feedback to interactive elements
+    const touchElements = document.querySelectorAll('.flow-step, .feature-capsule, .cta-button');
+    
+    touchElements.forEach(element => {
+        element.addEventListener('touchstart', function() {
+            this.style.transform = 'scale(0.98)';
+        });
+        
+        element.addEventListener('touchend', function() {
+            this.style.transform = '';
+        });
+        
+        element.addEventListener('touchcancel', function() {
+            this.style.transform = '';
+        });
+    });
+    
+    // Smooth scrolling for anchor links
+    const anchorLinks = document.querySelectorAll('a[href^="#"]');
+    anchorLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (href === '#') return;
+            
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                const headerHeight = document.querySelector('.header').offsetHeight;
+                const targetPosition = target.offsetTop - headerHeight - 20;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+}
+
+// Initialize all mobile functionality when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
+    initMobileModals();
+    initMobileTouchInteractions();
+    
+    // Add viewport meta tag if not present
+    if (!document.querySelector('meta[name="viewport"]')) {
+        const viewport = document.createElement('meta');
+        viewport.name = 'viewport';
+        viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+        document.head.appendChild(viewport);
+    }
 });
