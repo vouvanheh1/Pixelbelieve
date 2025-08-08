@@ -1707,6 +1707,12 @@ function initMobileMenu() {
         return;
     }
     
+    // Set up ARIA attributes
+    mobileMenuToggle.setAttribute('aria-label', 'Toggle navigation menu');
+    mobileMenuToggle.setAttribute('aria-controls', 'primary-navigation');
+    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+    nav.id = 'primary-navigation';
+    
     // Header scroll effect
     function handleHeaderScroll() {
         if (window.scrollY > 50) {
@@ -1716,17 +1722,26 @@ function initMobileMenu() {
         }
     }
     
+    // Unified close menu function
+    function closeMenu() {
+        mobileMenuToggle.classList.remove('active');
+        nav.classList.remove('active');
+        document.body.classList.remove('menu-open');
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+    }
+    
     // Mobile menu toggle
     mobileMenuToggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        mobileMenuToggle.classList.toggle('active');
-        nav.classList.toggle('active');
+        const isActive = nav.classList.contains('active');
         
-        // Prevent body scroll when menu is open
-        if (nav.classList.contains('active')) {
-            document.body.style.overflow = 'hidden';
+        if (isActive) {
+            closeMenu();
         } else {
-            document.body.style.overflow = '';
+            mobileMenuToggle.classList.add('active');
+            nav.classList.add('active');
+            document.body.classList.add('menu-open');
+            mobileMenuToggle.setAttribute('aria-expanded', 'true');
         }
     });
     
@@ -1734,27 +1749,21 @@ function initMobileMenu() {
     const navLinks = nav.querySelectorAll('a');
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
-            mobileMenuToggle.classList.remove('active');
-            nav.classList.remove('active');
-            document.body.style.overflow = '';
+            closeMenu();
         });
     });
     
     // Close menu when clicking outside
     document.addEventListener('click', (e) => {
         if (!mobileMenuToggle.contains(e.target) && !nav.contains(e.target)) {
-            mobileMenuToggle.classList.remove('active');
-            nav.classList.remove('active');
-            document.body.style.overflow = '';
+            closeMenu();
         }
     });
     
     // Handle escape key
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && nav.classList.contains('active')) {
-            mobileMenuToggle.classList.remove('active');
-            nav.classList.remove('active');
-            document.body.style.overflow = '';
+            closeMenu();
         }
     });
     
