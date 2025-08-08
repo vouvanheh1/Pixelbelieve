@@ -1696,7 +1696,7 @@ function initLogoCursorTracking() {
     console.log('Logo cursor tracking initialized');
 }
 
-// Mobile Menu Functionality - Enhanced Version
+// Mobile Menu Functionality - Enhanced Version with Responsive Support
 function initMobileMenu() {
     const mobileMenuToggle = document.getElementById('mobileMenuToggle');
     const nav = document.querySelector('.nav');
@@ -1713,6 +1713,9 @@ function initMobileMenu() {
     mobileMenuToggle.setAttribute('aria-expanded', 'false');
     nav.id = 'primary-navigation';
     
+    // Check if we're on mobile
+    const mql = window.matchMedia('(max-width: 768px)');
+    
     // Header scroll effect
     function handleHeaderScroll() {
         if (window.scrollY > 50) {
@@ -1728,16 +1731,22 @@ function initMobileMenu() {
         nav.classList.remove('active');
         document.body.classList.remove('menu-open');
         mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        // On mobile, hide the nav
+        if (mql.matches) {
+            nav.style.display = 'none';
+        }
     }
     
     // Mobile menu toggle
     mobileMenuToggle.addEventListener('click', (e) => {
+        if (!mql.matches) return; // Only work on mobile
         e.stopPropagation();
         const isActive = nav.classList.contains('active');
         
         if (isActive) {
             closeMenu();
         } else {
+            nav.style.display = 'flex';
             mobileMenuToggle.classList.add('active');
             nav.classList.add('active');
             document.body.classList.add('menu-open');
@@ -1749,12 +1758,15 @@ function initMobileMenu() {
     const navLinks = nav.querySelectorAll('a');
     navLinks.forEach(link => {
         link.addEventListener('click', () => {
-            closeMenu();
+            if (mql.matches) {
+                closeMenu();
+            }
         });
     });
     
     // Close menu when clicking outside
     document.addEventListener('click', (e) => {
+        if (!mql.matches) return;
         if (!mobileMenuToggle.contains(e.target) && !nav.contains(e.target)) {
             closeMenu();
         }
@@ -1762,15 +1774,35 @@ function initMobileMenu() {
     
     // Handle escape key
     document.addEventListener('keydown', (e) => {
+        if (!mql.matches) return;
         if (e.key === 'Escape' && nav.classList.contains('active')) {
             closeMenu();
+        }
+    });
+    
+    // Handle breakpoint changes
+    mql.addEventListener('change', (e) => {
+        if (!e.matches) {
+            // Switched to desktop - clean up mobile state
+            nav.classList.remove('active');
+            nav.style.display = '';
+            document.body.classList.remove('menu-open');
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+            mobileMenuToggle.classList.remove('active');
+        } else {
+            // Switched to mobile - ensure closed state
+            nav.classList.remove('active');
+            nav.style.display = 'none';
+            document.body.classList.remove('menu-open');
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+            mobileMenuToggle.classList.remove('active');
         }
     });
     
     // Add scroll listener for header effect
     window.addEventListener('scroll', handleHeaderScroll);
     
-    console.log('Enhanced mobile menu initialized');
+    console.log('Enhanced mobile menu initialized with responsive support');
 }
 
 // Mobile Modal Management
