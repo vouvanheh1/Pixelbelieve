@@ -7402,3 +7402,20 @@ p {
 .footer-brand p {
     color: var(--accent-color) !important;
 }
+
+/* Local overrides */
+.header + .hero {
+    margin-top: 0px;
+}
+
+.footer-text-white {
+    color: #FFFFFF !important;
+}
+
+/* Make header non-sticky (static positioning) */
+.header {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+}
